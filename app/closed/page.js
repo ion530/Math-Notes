@@ -6,7 +6,7 @@ import LatexRenderer from '../../components/LatexRenderer';
 const proofs = [
   {
     id: '1',
-    title: `The Sole Number Divisible by All Primes Up to Itself 5`,
+    title: `The Sole Number Divisible by All Primes Up to Itself`,
     claim: `$2 \\text{ is the only number divisible by all the primes less or equal to itself.}$`,
     proof: `
     \\begin{aligned}
