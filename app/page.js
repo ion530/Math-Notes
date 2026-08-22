@@ -1,4 +1,4 @@
-// link: https://math-notes-fhg1qvvej-ion530s-projects.vercel.app/
+// link: https://math-notes-l4mm7ad08-ion530s-projects.vercel.app/
 // run locally: npm run dev
 // git push: git add . && git commit -m "your message" && git push origin main
 
