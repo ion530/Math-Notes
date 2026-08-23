@@ -376,7 +376,7 @@ const problems = [
     &\\text{Inductive step: } \\\\ 
     &\\text{Take the binary represention of 2n: } 2n = 2^k + 2^l + ... + 2^t, \\text{ where } k>l>...>t \\\\
     &\\text{If the length is L then the length of } 2^k \\text{ is 1 and the length of } 2^l + ... + 2^t \\text { is } L-1. \\\\
-    &\\text{Thus, } 2^kx \\in M \\text{ and } (2^l + ... + 2^t)x \\in M \\implies (2^k + 2^l + ... + 2^t)x \\in M \\implies \\\\
+    &\\text{Thus, } 2^kx \\in M \\text{ and } (2^l + ... + 2^t)x \\in M \\implies \\frac{(2^k + 2^l + ... + 2^t)}{2}x \\in M \\implies \\\\
     &\\frac{2n}{2}x \\in M \\implies nx \\in M \\\\
     \\\\
     &\\underline{\\text{Definition:}} \\text{ For an element } x \\in M, \\ \\ <x> = \\{ nx \\mid n \\in \\mathbb{N^*} \\} \\\\
