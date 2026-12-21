@@ -3,6 +3,7 @@ import Link from 'next/link';
 export default function Open() {
   return (
     <main className="min-h-screen p-8 bg-white text-gray-900">
+      <Link href="/" className="text-blue-600 hover:underline">← Home</Link>
       {/* Header */}
       <div className="text-center mb-12">
         <h1 className="text-4xl font-bold mb-2">Notebook</h1>

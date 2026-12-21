@@ -21,26 +21,26 @@ export default function Home() {
             <div className="flex flex-col items-center gap-6 max-w-md mx-auto">
               <a 
                 href="/open" 
-                className="w-full px-6 py-4 bg-grey-50 hover:bg-grey-100 border border-grey-200 rounded-lg shadow-sm transition-all duration-200 text-center"
+                className="w-full px-6 py-4 bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded-lg shadow-sm transition-all duration-200 text-center"
               >
-                <h2 className="text-2xl font-semibold text-black-800 mb-1">Notebook</h2>
-                <p className="text-black-600">Open topics</p>
+                <h2 className="text-2xl font-semibold text-gray-800 mb-1">Notebook</h2>
+                <p className="text-gray-600">Open topics</p>
               </a>
 
               <a 
                 href="/closed" 
-                className="w-full px-6 py-4 bg-grey-50 hover:bg-grey-100 border border-grey-200 rounded-lg shadow-sm transition-all duration-200 text-center"
+                className="w-full px-6 py-4 bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded-lg shadow-sm transition-all duration-200 text-center"
               >
-                <h2 className="text-2xl font-semibold text-black-800 mb-1">Scrapbook</h2>
-                <p className="text-black-600">Closed topics</p>
+                <h2 className="text-2xl font-semibold text-gray-800 mb-1">Scrapbook</h2>
+                <p className="text-gray-600">Closed topics</p>
               </a>
 
               <a
                 href="/problems"
-                className="w-full px-6 py-4 bg-grey-50 hover:bg-grey-100 border border-grey-200 rounded-lg shadow-sm transition-all duration-200 text-center"
+                className="w-full px-6 py-4 bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded-lg shadow-sm transition-all duration-200 text-center"
               >
-                <h2 className="text-2xl font-semibold text-black-800 mb-1">Problem Solving</h2>
-                <p className="text-black-600">
+                <h2 className="text-2xl font-semibold text-gray-800 mb-1">Problem Solving</h2>
+                <p className="text-gray-600">
                   Competition problems (IMO Shortlist, etc.)
                 </p>
               </a>
@@ -48,7 +48,7 @@ export default function Home() {
           </div>
 
           {/* Photo Section*/}
-          <div className="w-70 border rounded-2xl p-5 shadow-sm bg-grey-50 mt-15">
+          <div className="w-70 border rounded-2xl p-5 shadow-sm bg-gray-50 mt-15">
             <div className="flex flex-col items-center text-center">
               <Image
                 src="/me.jpg"

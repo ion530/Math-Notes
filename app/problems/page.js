@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import LatexRenderer from '../../components/LatexRenderer';
 
 const problems = [
@@ -53,7 +54,7 @@ const problems = [
       &\\text{Given } \\ u = \\frac{γ^{n+1} - 1}{γ - 1} \\to \\infty \\text{ as } \\ n \\to \\infty \\implies\\ f(u) \\sim \\ (γ-1)u + 1, \\text{ as} \\ u \\to \\infty. \\\\
       \\\\
       &\\text{Now, we can re-write the original equation as: } \\ f(x) = \\frac{f(x + f(xy)) + y - 1}{f(y)} \\\\
-      &\\text{By fixing } \\ x \\text{ to a positive real number and choosing } \\ y \\text{ to be arbitrary large:} \\\\
+      &\\text{By fixing } \\ x \\text{ to a positive real number and choosing } \\ y \\text{ to be arbitrarily large:} \\\\
       &\\ f(x) = \\lim_{y \\to \\infty} \\frac{f(x + f(xy)) + y - 1}{f(y)} = \\lim_{y \\to \\infty} \\frac{f(x + (γ-1)xy + 1) + y - 1}{(γ-1)y + 1} \\\\
       &\\ f(x) = \\lim_{y \\to \\infty} \\frac{(γ-1)^2xy + (γ-1)x + y + γ - 1}{(γ-1)y + 1} = (γ-1)x + \\frac{1}{γ-1}. \\\\
       \\\\
@@ -69,7 +70,7 @@ const problems = [
     problem: `$\\text{Let } N \\text{ be a positive integer and let } a_1, a_2, \\ldots \\text{ be an infinite sequence of positive}\\\\ \\text{integers. Suppose that, for each } n>N, a_n \\text{ is equal to the number of times} \\\\ \\ a_{n-1} \\text{ appears in the list } a_1, a_2, \\ldots, a_{n-1}. \\\\ \\text{} \\\\ \\text{Prove that at least one of the sequences } a_1, a_3, a_5, \\ldots \\text{ and } a_2, a_4, a_6, \\ldots \\\\ \\text{is eventually periodic.}$`,
     solution:`
       \\begin{aligned}
-      &\\underline{\\text{Lemma 1:}} \\text{ The } \\ a_n \\text{ sequence in not bounded.    } \\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad \\\\
+      &\\underline{\\text{Lemma 1:}} \\text{ The } \\ a_n \\text{ sequence is not bounded.    } \\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad \\\\
       \\\\
       &\\underline{\\text{First Proof:}} \\text{ Unbounded Sub-Sequence} \\\\
       &\\text{Assume that } a_n \\text{ is bounded by some positive integer } M. \\\\
@@ -78,7 +79,7 @@ const problems = [
       &\\text{ takes the value } \\ M' \\text{ for infinitely many natural numbers n.} \\\\
       &\\text{Let } \\ b_k \\text{ be the iteration of those numbers. Meaning } \\ a_{b_k} = M', \\ \\forall k \\in \\mathbb{N} \\\\
       &\\ b_k \\text{ is the k-th number } \\ n \\text{ for which } \\ a_n = M' \\implies \\ a_{1 + b_k} = k \\text{, by definition of } \\ a_n. \\\\
-      &\\text{But this means that } \\ a_{1 + b_k} \\text{ is an unbound sub-sequence of } \\ a_n, \\\\ 
+      &\\text{But this means that } \\ a_{1 + b_k} \\text{ is an unbounded sub-sequence of } \\ a_n, \\\\ 
       &\\text{contradicting } \\ a_n \\text{being bounded.} \\\\
       \\\\
       &\\underline{\\text{Second Proof:}} \\text{ Generalized Pigeonhole Principle} \\\\
@@ -86,20 +87,20 @@ const problems = [
       &\\text{Consider the Sets :} \\ S_k = \\{n \\mid \\ a_n = k \\} \\text{, where } \\ 1 \\leq k \\leq M \\\\
       &\\text{Distributing } \\ a_1, a_2, a_3, ..., a_{M^2 + 1} \\text{ into the } M \\text{ sets } S_k \\text{ we get that:} \\\\
       &\\text{At least one set } \\ S \\text{ out of } \\ S_k \\text{ has at least } \\lceil \\frac{M^2 + 1}{M} \\rceil = M + 1 \\text{ elements.} \\\\
-      &\\text{In Conclution, some value } k \\leq M \\text{ appears at least } M + 1 \\text{ times, with } \\ a_{max{S_k}} \\\\
+      &\\text{In Conclusion, some value } k \\leq M \\text{ appears at least } M + 1 \\text{ times, with } \\ a_{max{S_k}} \\\\
       &\\text{being the (M+1)-th time it appears } \\implies\\ a_{1 + max{S_k}} = M + 1 > M \\text{, Contradiction.} \\\\
       \\\\
       \\\\
       &\\underline{\\text{Lemma 2:}} \\text{ The number 1 appears infinitely many times in } \\ a_n. \\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad\\quad \\\\
       \\\\
-      &\\underline{\\text{Proof:}} \\text{ Since the sequence in unbounded, new numbers appear infinitely many times.} \\\\
+      &\\underline{\\text{Proof:}} \\text{ Since the sequence is unbounded, new numbers appear infinitely many times.} \\\\
       &\\text{Each time a new number appears in the sequence, the following number is 1.} \\\\
       \\\\
       \\\\
-      &\\underline{\\text{Lemma 3:}} \\text{ Big enouph numbers stop appearing in the sequence at some point.} \\\\
+      &\\underline{\\text{Lemma 3:}} \\text{ Big enough numbers stop appearing in the sequence at some point.} \\\\
       \\\\
       &\\underline{\\text{Proof:}} \\text{ By Contradiction} \\\\ 
-      &\\text{If there exists a number } \\ L \\text{ that appears finititely many times in the sequence,} \\\\
+      &\\text{If there exists a number } \\ L \\text{ that appears finitely many times in the sequence,} \\\\
       &\\text{then all numbers greater than } L \\text{ appear finitely many times in the sequence.} \\\\
       &\\text{This is because, for a number} \\ k \\text{ greater than } L \\text{ to appear in the sequence, some} \\\\
       &\\text{number needs to appear } \\ k>L \\text{ times} \\implies \\text{ the number shall appear the L-th time,} \\\\
@@ -132,8 +133,8 @@ const problems = [
       &\\text{Thus } a_n \\in S \\implies\\ a_{n+1} \\notin S. \\text{ Moreover, } a_{n+1}>L \\implies a_{n+2} < L \\text{, but we've chosen} \\\\
       &\\text{n so that small numbers appear only in } S. \\text{ Thus, } a_{n+2} \\in S \\text{ as well.} \\\\
       &\\text{The following pattern appears:} \\\\ &\\ a_n \\in S \\implies a_{n+1} \\notin S \\implies a_{n+2} \\in S \\implies a_{n+3} \\notin S \\implies a_{n+4} \\in S \\implies ... \\\\
-      &\\text{Thus, } \\ a_n, a_{n+2}, a_{n+4}, \\ldots \\in S \\text{ is a bounded subsequence, for large enouph values of n.} \\\\
-      &\\text{Also, notice that } S = \\{1, 2, 3, ..., |S| \\} \\text{ since a number can not appear infinetely many} \\\\ 
+      &\\text{Thus, } \\ a_n, a_{n+2}, a_{n+4}, \\ldots \\in S \\text{ is a bounded subsequence, for large enough values of n.} \\\\
+      &\\text{Also, notice that } S = \\{1, 2, 3, ..., |S| \\} \\text{ since a number can not appear infinitely many} \\\\ 
       &\\text{times if its predecessor has not appeared infinitely many times.} \\\\
       \\\\
       \\\\
@@ -145,7 +146,7 @@ const problems = [
       &\\text{Let's suppose that this number is } M. \\text{ Then, the sequence is as follows: } \\\\
       &\\ ... , 1, M, 1, (M + 1), 1, (M + 2), 1, (M + 3), 1, ... \\text{ which yields differences of } 1. \\\\  
       \\\\
-      &\\text{Case 2: There is no such n. Thus, there is an number } K \\in S \\text{ that appears more.} \\\\
+      &\\text{Case 2: There is no such n. Thus, there is a number } K \\in S \\text{ that appears more.} \\\\
       &\\ K > 1 \\implies \\text{The number of appearances of K can only differ a bounded amount} \\\\
       &\\text{from the number of appearances of 1. This is because, every appearance of } K > 1 \\\\
       &\\text{ can be mapped to an appearance of 1 before it}. \\\\
@@ -161,14 +162,14 @@ const problems = [
       &\\text{Notice how we started with an arbitrary } a_n = K' > K_0 \\text{ and implied that } a_{n+2} > K_0. \\\\
       &\\text{Thus, we can repeat this indefinitely, showing that } a_n, a_{n+2}, a_{n+4}, ... > K_0. \\\\
       &\\text{This contradicts every number in } S \\text{ appearing indefinitely.} \\text{ Thus } K_0 = |S| . \\\\
-      &\\text{In Conclution, all numbers in } S \\text{ appear approximately as much as 1 (give or take D).} \\\\
+      &\\text{In Conclusion, all numbers in } S \\text{ appear approximately as much as 1 (give or take D).} \\\\
       \\\\
       \\\\
       &\\underline{\\text{Conclusion:}} \\\\
       &\\ a_n, a_{n+2}, a_{n+4}, \\ldots \\text{ is a bounded sequence}. \\\\
       &\\ a_{n+1}, a_{n+3}, a_{n+5}, \\ldots \\text{ can be expressed as the total appearances of 1s plus} \\\\ &\\text{a bounded sequence.} \\\\
       &\\text{Notice that both of the bounded sequences mentioned can be determined by } \\\\
-      &\\text{their previous |S| values. Thus, since the combinations of values is finite they} \\\\ &\\text{will repeat. In conclution, both bounded sequences are eventually periodic.} \\\\
+      &\\text{their previous |S| values. Thus, since the combinations of values is finite they} \\\\ &\\text{will repeat. In conclusion, both bounded sequences are eventually periodic.} \\\\
       &\\text{So } a_n, a_{n+2}, a_{n+4}, \\ldots \\text{ will eventually be periodic.} \\quad \\blacksquare
       \\end{aligned} 
     ` 
@@ -207,7 +208,7 @@ const problems = [
     &\\implies \\lfloor c^n \\rfloor = 3\\begin{pmatrix} 3 & 1 & 1 \\end{pmatrix} A^{n-3} \\begin{pmatrix} 3 \\\\ 0 \\\\ -1 \\end{pmatrix} - 1.
     \\\\
     \\\\
-    &\\text{Ofcourse, calculating the n=1788-3=1785 power of the matrix A is not feasible.} \\\\
+    &\\text{Of course, calculating the n=1788-3=1785 power of the matrix A is not feasible.} \\\\
     &\\text{Motivated by Fermat's Little Theorem, we can conjecture that } A^{16} \\equiv I \\ (mod \\ 17). \\\\
     &\\ A^2 \\equiv \\begin{pmatrix} 3 & 1 & 0 \\\\ 0 & 0 & 1 \\\\ -1 & 0 & 0 \\end{pmatrix} \\begin{pmatrix} 3 & 1 & 0 \\\\ 0 & 0 & 1 \\\\ -1 & 0 & 0 \\end{pmatrix} (mod17) \\equiv \\begin{pmatrix} 9 & 3 & 1 \\\\ 16 & 0 & 0 \\\\ 14 & 16 & 0 \\end{pmatrix} mod(17) \\\\
     &\\ A^4 \\equiv \\begin{pmatrix} 9 & 3 & 1 \\\\ 16 & 0 & 0 \\\\ 14 & 16 & 0 \\end{pmatrix} \\begin{pmatrix} 9 & 3 & 1 \\\\ 16 & 0 & 0 \\\\ 14 & 16 & 0 \\end{pmatrix} (mod17) \\equiv \\begin{pmatrix} 7 & 9 & 9 \\\\ 8 & 14 & 16 \\\\ 8 & 8 & 14 \\end{pmatrix} mod(17) \\\\
@@ -251,7 +252,7 @@ const problems = [
     &\\ Re(1 - z) + Re(1 - z^2) + Re(1 - z^3) + ... + Re(1 - z^n) = 0. \\\\
     &\\text{But, } Re(1 - z) \\geq 0, \\ ...\\ , Re(1 - z^n) \\geq 0 \\implies Re(1 - z) = ... = Re(1 - z^n) = 0 \\\\
     &\\implies Re(z) = 1, \\text{ with z on the unit disk} \\implies z = 1. \\\\
-    &\\text{In conclution, 1 is the only root of } p_n \\text{ on the unit disk, but 1 is not a root of } f_n. \\\\
+    &\\text{In conclusion, 1 is the only root of } p_n \\text{ on the unit disk, but 1 is not a root of } f_n. \\\\
     &\\text{Thus, } f_n \\text{ has no roots on the unit disk} \\quad \\blacksquare
     \\end{aligned}
     `
@@ -280,7 +281,7 @@ const problems = [
   },
   {
     id: '6',
-    title: 'Ilinois Contest',
+    title: 'Illinois Contest',
     category: 'Algebra',
     problem: `$\\text{Find all continuous functions } f:(-1,1) \\to (-1,1), \\text{ such that } f(0) = 1 \\text{ and} \\\\ f(x^2) = \\frac{f(x)}{1 + x}, \\forall x \\in (-1,1) $`,
     solution:`
@@ -316,7 +317,7 @@ const problems = [
     &\\text{Thus, one of } p_i \\text{ or } p_j \\text{ is } 2. \\text{ Without loss of generality, let } p_j = 2 \\implies \\\\ 
     &\\ p_m \\mid p_i + 2 \\implies p_m \\leq p_i + 2 \\leq p_{m-1} + 2 \\implies p_m = p_{m-1} + 2 \\text{ or } p_m = p_{m-1} + 1 \\\\
     \\\\
-    &\\text{But if } p_m = p_{m-1} + 1 \\text{ then } p_m = 3 \\text{, beacause 2 and 3 are the only consecutive primes} \\\\ &\\implies n \\in \\{3, 4\\}.
+    &\\text{But if } p_m = p_{m-1} + 1 \\text{ then } p_m = 3 \\text{, because 2 and 3 are the only consecutive primes} \\\\ &\\implies n \\in \\{3, 4\\}.
     \\text{ Checking both cases, we find that neither work.} \\\\ &\\text{Thus, } p_m = p_{m-1} + 2 . \\\\
     \\\\
     &\\underline{\\text{claim 2:}} \\ p_{m-1} = p_{m-2} + 2 \\\\
@@ -328,7 +329,7 @@ const problems = [
     &\\text{Thus, for some } i < m-1, \\ p_{m-1} \\mid p_i + 2 \\implies p_{m-1} \\leq p_i + 2 \\leq p_{m-2} + 2 \\implies \\\\ &\\ p_{m-1} = p_{m-2} + 2. \\text{ We have excluded } p_{m-1} = p_{m-2} + 1 \\text{ due to prior reasoning.} \\\\
     \\\\
     &\\underline{\\text{Conclusion:}} \\\\
-    &\\text{We have created a set of three consecutive twins primes } \\{p_{m-2}, p_{m-1}, p_m\\} \\\\
+    &\\text{We have created a set of three consecutive twin primes } \\{p_{m-2}, p_{m-1}, p_m\\} \\\\
     &\\text{However, the only such set is } \\{3, 5, 7 \\} \\implies p_m = 7 \\implies n \\in \\{7, 8, 9, 10 \\}. \\\\
     &\\text{Checking those four values, we find that only } n = 7 \\text{ works.} \\quad \\blacksquare
     \\end{aligned}
@@ -357,7 +358,7 @@ const problems = [
     &\\text{Consider the increasing sequence } q_m = b + \\frac{m}{n} > b, \\text{ for arbitrarily chosen n.} \\\\
     &\\ f(q_m) > f(q_{m-1}) \\text{ and } f(q_m), f(q_{m-1}) \\in \\mathbb{Z} \\implies f(q_m) \\geq f(q_{m-1}) + 1 \\implies \\\\
     &\\ f(q_n) \\geq n + f(q_0) \\implies f(b + 1) \\geq n + f(b) \\implies n \\leq f(b + 1) - f(b). \\\\
-    &\\text{Notice that we choosed n arbitrarily from } \\mathbb{N}. \\text{ Thus, the natural number are bounded} \\\\
+    &\\text{Notice that we chose n arbitrarily from } \\mathbb{N}. \\text{ Thus, the natural numbers are bounded} \\\\
     &\\text{above by some integer } f(b + 1) - f(b). \\text{ This is clearly a contradiction} \\quad \\blacksquare
     \\end{aligned}
     `
@@ -371,10 +372,10 @@ const problems = [
     \\begin{aligned}
     &\\underline{\\text{claim 1:}} \\ x \\in M \\implies nx \\in M, \\ \\forall n \\in \\mathbb{N^*} \\\\
     &\\underline{\\text{proof:}} \\text{ By (strong) induction on the length of the binary representation of n} \\\\ \\\\
-    &\\text{Base case: If the length of the binary represention of n is 1 then } n = 1. \\\\ &\\text{But we know that } x \\in M \\text{ due to our assumption}. \\\\
+    &\\text{Base case: If the length of the binary representation of n is 1 then } n = 1. \\\\ &\\text{But we know that } x \\in M \\text{ due to our assumption}. \\\\
     \\\\
     &\\text{Inductive step: } \\\\ 
-    &\\text{Take the binary represention of 2n: } 2n = 2^k + 2^l + ... + 2^t, \\text{ where } k>l>...>t \\\\
+    &\\text{Take the binary representation of 2n: } 2n = 2^k + 2^l + ... + 2^t, \\text{ where } k>l>...>t \\\\
     &\\text{If the length is L then the length of } 2^k \\text{ is 1 and the length of } 2^l + ... + 2^t \\text { is } L-1. \\\\
     &\\text{Thus, } 2^kx \\in M \\text{ and } (2^l + ... + 2^t)x \\in M \\implies \\frac{(2^k + 2^l + ... + 2^t)}{2}x \\in M \\implies \\\\
     &\\frac{2n}{2}x \\in M \\implies nx \\in M \\\\
@@ -393,19 +394,19 @@ const problems = [
     &\\text{Then every number in M is divisible by an even number, thus M contains only } \\\\
     &\\text{even numbers. If so, then there must be an } x \\in M \\text{ for which } v_2(x) \\geq 1 \\text{ in minimum.}\\\\
     &\\text{In addition } 2x \\in M \\implies y = \\frac{x + 2x}{2} = \\frac{3x}{2} \\in M \\implies v_2(y) < v_2(x). \\\\
-    &\\text{This is a contadiction since we assumed } v_2(x) \\text{ to be minimum.} \\\\
+    &\\text{This is a contradiction since we assumed } v_2(x) \\text{ to be minimum.} \\\\
     \\\\
     &\\underline{\\text{claim 3:}} \\text{ Two consecutive elements in M differ by } d \\\\
     &\\underline{\\text{proof:}} \\text{ There are } a, b \\in M \\text{ so that } gcd(a, b) = d \\text{, else } d \\text{ would not be greatest divisor.} \\\\
     &\\text{Bezout's theorem implies that } \\exists x, y \\text{ so that } |ax - by| = gcd(a, b) = d \\\\
     &\\text{But } a, b \\in M \\text{ and } ax \\in <a>, \\ by \\in <b> \\implies ax, by \\in M \\text{ and }\\ ax, by \\text{ differ by d}.\\\\
     &\\text{These are consecutive because all elements of M are divisible d, so d is the minimum} \\\\
-    &\\text{diffrence between terms in M.} \\\\
+    &\\text{difference between terms in M.} \\\\
     \\\\
-    &\\underline{\\text{Conclution:}} \\\\
-    &\\text{Take the consecutive elements of diffrence d to be } L, L + d. \\\\
+    &\\underline{\\text{Conclusion:}} \\\\
+    &\\text{Take the consecutive elements of difference d to be } L, L + d. \\\\
     &\\text{Take N to be the next greater element of } L + d \\text{ in M, and notice how L and L + d} \\\\
-    &\\text{must have diffrent parities (due to d being odd). The average of any integer and} \\\\
+    &\\text{must have different parities (due to d being odd). The average of any integer and} \\\\
     &\\text{one of L, L + d is also an integer. Starting from N the average with either L or L+ d} \\\\
     &\\text{is inside M and greater than L. In addition, since L and L + d are consecutive the } \\\\
     &\\text{average shall be greater or equal to L + d (there can't be an element in M between} \\\\
@@ -414,7 +415,7 @@ const problems = [
     &\\text{For the sake of contradiction, suppose the average is not equal to L + d.} \\\\
     &\\text{We can compute the average of the already computed average in M} \\\\
     &\\text{and either L or L + d and so on. This produces a strictly decreasing} \\\\
-    &\\text{bounded sequence of natural numbers. This is a contradiction (infinite decent).}  \\\\
+    &\\text{bounded sequence of natural numbers. This is a contradiction (infinite descent).}  \\\\
     &\\text{Thus the average of L and N was equal to L + d} \\implies N = L + 2d \\\\
     &\\text{the following patterns emerges:} \\\\
     &\\ L, L + d \\in M \\implies L + d, L + 2d \\in M \\implies L + 2d, L + 3d \\in M \\implies ... \\\\
@@ -453,13 +454,13 @@ const problems = [
     &\\ (e^{-x}h(x))'|_{x = ξ} = 0 \\implies h'(ξ) = h(ξ) \\implies \\underline{f(ξ) + a = f'(ξ), \\ \\forall f \\in V}. \\\\
     \\\\
     &\\text{Case 2: } a \\neq \\frac{1}{e - 1} \\iff h(1) \\neq 0 \\\\
-    &\\text{A counterexample in V is enouph to show that such } a \\text{ doesn't satisfy our condtions.} \\\\ 
+    &\\text{A counterexample in V is enough to show that such } a \\text{ doesn't satisfy our conditions.} \\\\ 
     &\\text{Take } h(x) = (1 + a - ea)x \\ \\text{ and suppose that } \\exists ξ \\in (0, 1) \\text{ so that } h(ξ) = h'(ξ) \\iff \\\\
     &\\ (1 + a - ea)ξ = 1 + a - ea \\implies ξ = 1 \\text{, but we assumed that } ξ \\in (0, 1). \\text{ Thus if we} \\\\
     &\\text{were to take } f(x) = ae^x + (1 + a - ea)x - a \\text{, where } f \\in V \\text{ we would deduce that: } \\\\
     &\\nexists ξ \\in (0, 1) \\text{ so that } f(ξ) + a = f'(ξ) \\text{ for any } a \\neq \\frac{1}{e - 1}. \\\\
     \\\\
-    &\\underline{\\text{In conclution:}} \\text{ The only real number } a \\text{ with such properties is } a = \\frac{1}{e - 1} \\quad \\blacksquare
+    &\\underline{\\text{In conclusion:}} \\text{ The only real number } a \\text{ with such properties is } a = \\frac{1}{e - 1} \\quad \\blacksquare
     \\end{aligned}
     `
   },
@@ -482,7 +483,7 @@ const problems = [
     &\\ ||A^{n_m - 1}||_F = trace((A^{n_m - 1})^{T}A^{n_m - 1}) = trace((A^{T})^{n_m - 1}A^{n_m - 1}) = trace(A^{n_m - 1}A^{n_m - 1}) \\\\
     &\\ ||A^{n_m - 1}||_F = trace(A^{2n_m - 2}) \\text{ and if } n_m > 1 \\text{ then } 2n_m - 2 \\geq n_m \\text{ thus } A^{2n_m - 2} = 0 \\implies \\\\
     &\\ ||A^{n_m - 1}||_F = 0 \\implies A^{n_m - 1} = 0 \\text{, contradicting the minimality of } n_m. \\\\ \\\\
-    &\\text{In conclution } n_m = 1 \\implies \\underline{A = 0 \\text{ is the only solution}} \\quad \\blacksquare
+    &\\text{In conclusion } n_m = 1 \\implies \\underline{A = 0 \\text{ is the only solution}} \\quad \\blacksquare
     \\end{aligned}
     `
   }
@@ -506,6 +507,7 @@ export default function Problems() {
 
   return (
     <main className="min-h-screen p-8 bg-white text-gray-900">
+      <Link href="/" className="text-blue-600 hover:underline">← Home</Link>
       <div className="text-center mb-12">
         <h1 className="text-4xl font-bold mb-2">Problem Collection</h1>
         <p className="text-xl text-gray-600">Competition Math Problems</p>

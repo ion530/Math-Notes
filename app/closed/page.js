@@ -1,6 +1,7 @@
 'use client'; 
  
 import { useState } from 'react'; 
+import Link from 'next/link';
 import LatexRenderer from '../../components/LatexRenderer'; 
  
 const proofs = [ 
@@ -198,7 +199,7 @@ const proofs = [
     \\\\
     &\\text{By the Cayley-Hamilton theorem, } \\\\
     &\\ p_A(A) = 0 \\implies A^3 - aA^2 - bA - cI = 0 \\implies A^3 = aA^2 + bA + cI. \\\\
-    &\\text{Thus, multipling the equation } r^3 = ar^2 + br + c \\text{ by } r^{n-3} \\text{ we get that } \\\\
+    &\\text{Thus, multiplying the equation } r^3 = ar^2 + br + c \\text{ by } r^{n-3} \\text{ we get that } \\\\
     &\\ r^n = ar^{n-1} + br^{n-2} + cr^{n-3}. \\text{ Applying the inductive hypothesis, } \\\\
     &\\ r^n = a \\begin{bmatrix} r^2 \\\\ r \\\\ 1 \\end{bmatrix}^T A^{n-1} e_3 + b \\begin{bmatrix} r^2 \\\\ r \\\\ 1 \\end{bmatrix}^T A^{n-2} e_3 + c \\begin{bmatrix} r^2 \\\\ r \\\\ 1 \\end{bmatrix}^T A^{n-3} e_3 \\implies \\\\
     &\\ r^n = \\begin{bmatrix} r^2 \\\\ r \\\\ 1 \\end{bmatrix}^T (aA^{n-1} + bA^{n-2} + cA^{n-3}) e_3 = \\begin{bmatrix} r^2 \\\\ r \\\\ 1 \\end{bmatrix}^T A^{n-3} (aA^2 + bA + cI) e_3 \\\\
@@ -274,8 +275,9 @@ export default function Proofs() {
  
   return ( 
     <main className="min-h-screen p-8 bg-white text-gray-900"> 
+      <Link href="/" className="text-blue-600 hover:underline">← Home</Link>
       <div className="text-center mb-12"> 
-        <h1 className="text-4xl font-bold mb-2">ScrapBook</h1> 
+        <h1 className="text-4xl font-bold mb-2">Scrapbook</h1> 
         <p className="text-xl text-gray-600">Select a proof to explore</p> 
       </div> 
  

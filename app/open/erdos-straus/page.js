@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import LatexRenderer from '../../../components/LatexRenderer';
 
 const propositions = [
@@ -59,7 +60,7 @@ const propositions = [
     &\\underline{\\text{Intermediate Lower Bound:}} \\ mid(x,y,z) > \\frac{p}{2} \\\\
     &\\text{Assume without loss of generality that } z \\leq y \\leq x \\\\
     &\\text{If } 4y - p \\leq p \\text{ and } 4z - p \\leq p \\text{ and } 4x - p < 4x + 4y + 4z - p \\\\
-    &\\text{Then, by multipling the inequalities above } (4x - p)(4y - p)(4z - p) < p^2(4x + 4y + 4z - p), \\text{ contradiction.} \\\\
+    &\\text{Then, by multiplying the inequalities above } (4x - p)(4y - p)(4z - p) < p^2(4x + 4y + 4z - p), \\text{ contradiction.} \\\\
     &\\text{Thus, } 4y - p > p \\text{ or } 4z - p > p \\text{ or } 4x - p \\geq 4x + 4y + 4z - p \\\\
     &\\text{But, if } 4x - p \\geq 4x + 4y + 4z - p \\implies 4x + 4y \\leq 0 \\implies x + y \\leq 0, \\text{ but } x, y > 0. \\\\
     &\\text{Therefore, } 4y - p > p \\text{ or } 4z - p > p \\implies\\ y > \\frac{p}{2} \\text{ or } z > \\frac{p}{2} \\implies\\ max(y,z) > \\frac{p}{2} \\implies\\ mid(x,y,z) > \\frac{p}{2}. \\quad \\blacksquare
@@ -67,7 +68,7 @@ const propositions = [
     `
   },
   {
-    title: "Equivalante Form Of The Conjecture",
+    title: "Equivalent Form Of The Conjecture",
     claim: `
     \\begin{aligned}
     &\\text{The theorem is equivalent to the existence (for every p) of positive integers } n, m \\text{ such that: } \\\\ &\\ 4nm - mp - 1 \\mid 4n^2 \\text{ and } 4 \\mid mp + 1 \\\\
@@ -82,8 +83,8 @@ const propositions = [
     \\\\
     &\\underline{\\text{Case 1:}} \\ p \\mid y \\\\
     &\\text{Then } y = y'p \\text{ for some } y' \\in \\mathbb{N} \\implies 4x'y'p = pz' + p x' + p y' \\implies 4x'y' = z' + x' + y', \\text{ with } z' \\mid x'y' \\\\
-    &\\text{Notice how the equation is invarient under p in this case. Thus, finding a solution } (x', y', z') \\text{ reveals the general} \\\\
-    &\\text{solution } (x, y, z) = (px', py', p\\frac{x'y'}{z'}) \\text{ for any prime } p. \\text{ Equivalantely, we ask whether there are x', y' so that: } \\\\
+    &\\text{Notice how the equation is invariant under p in this case. Thus, finding a solution } (x', y', z') \\text{ reveals the general} \\\\
+    &\\text{solution } (x, y, z) = (px', py', p\\frac{x'y'}{z'}) \\text{ for any prime } p. \\text{ Equivalently, we ask whether there are x', y' so that: } \\\\
     &\\ 4x'y' - x' - y' \\mid x'y' \\implies\\ 4x'y' - x' - y' \\leq x'y' \\implies\\ 3x'y' - x' - y' \\leq 0 \\implies \\ (3x' - 1)(3y' - 1) \\leq 1 \\\\
     &\\text{Without loss of generality, } 3x' - 1 \\leq 1 \\implies\\ x' \\leq \\frac{2}{3} \\implies\\ x' < 1, \\text{ which contradicts x' being natural.} \\\\
     &\\text{Thus, there are no solutions in this case.} \\\\
@@ -121,6 +122,7 @@ export default function ErdosStraus() {
 
   return (
     <main className="min-h-screen p-8 bg-white text-gray-900">
+      <Link href="/open" className="text-blue-600 hover:underline">← Notebook</Link>
       <div className="max-w-5xl mx-auto">
         {/* Header */}
         <div className="text-center mb-12">
